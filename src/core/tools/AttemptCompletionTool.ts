@@ -5,17 +5,11 @@ import { RooCodeEventName, type HistoryItem, type PendingTaskAction } from "@roo
 import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
 import { Package } from "../../shared/package"
-import type { ToolUse } from "../../shared/tools"
 import { t } from "../../i18n"
 
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 import { sanitizeToolUseId } from "../../utils/tool-id"
 import { parentAwaitsChild } from "../task-persistence/taskLifecycle"
-
-interface AttemptCompletionParams {
-	result: string
-	command?: string
-}
 
 export interface AttemptCompletionCallbacks extends ToolCallbacks {
 	askFinishSubTaskApproval: () => Promise<boolean>
@@ -46,8 +40,8 @@ interface DelegationProvider {
 export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 	readonly name = "attempt_completion" as const
 
-	async execute(params: AttemptCompletionParams, task: Task, callbacks: AttemptCompletionCallbacks): Promise<void> {
-		const { result } = params
+	async execute(_params: unknown, task: Task, callbacks: AttemptCompletionCallbacks): Promise<void> {
+		const result = task.assistantMessageContent.findLast((block) => block.type === "text")?.content.trim() ?? ""
 		const { handleError, pushToolResult, askFinishSubTaskApproval, toolCallId } = callbacks
 
 		// Prevent attempt_completion if any tool failed in the current turn
@@ -79,16 +73,9 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 		}
 
 		try {
-			if (!result) {
-				task.consecutiveMistakeCount++
-				task.recordToolError("attempt_completion")
-				pushToolResult(await task.sayAndCreateMissingParamError("attempt_completion", "result"))
-				return
-			}
-
 			task.consecutiveMistakeCount = 0
 
-			await task.say("completion_result", result, undefined, false)
+			await task.say("completion_result", "", undefined, false)
 
 			// Whether this attempt_completion call is a stale replay of an already-completed
 			// subtask (user revisiting it from history) rather than a live model-initiated
@@ -329,24 +316,6 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 			return parentAwaitsChild(parentHistory, task.taskId)
 		} catch {
 			return false
-		}
-	}
-
-	override async handlePartial(task: Task, block: ToolUse<"attempt_completion">): Promise<void> {
-		const result: string | undefined = block.params.result
-		const command: string | undefined = block.params.command
-
-		const lastMessage = task.clineMessages.at(-1)
-
-		if (command) {
-			if (lastMessage && lastMessage.ask === "command") {
-				await task.ask("command", command ?? "", block.partial).catch(() => {})
-			} else {
-				await task.say("completion_result", result ?? "", undefined, false)
-				await task.ask("command", command ?? "", block.partial).catch(() => {})
-			}
-		} else {
-			await task.say("completion_result", result ?? "", undefined, block.partial)
 		}
 	}
 

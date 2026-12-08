@@ -6,7 +6,7 @@
 		"forceConsistentCasingInFileNames": true,
 		"incremental": true,
 		"isolatedModules": true,
-		"lib": ["es2022", "esnext.disposable", "DOM"],
+		"lib": ["ES2023", "esnext.disposable", "DOM"],
 		"module": "esnext",
 		"moduleResolution": "Bundler",
 		"noFallthroughCasesInSwitch": true,
@@ -17,7 +17,7 @@
 		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
-		"target": "ES2022",
+		"target": "es2023",
 		"tsBuildInfoFile": "node_modules/.cache/tsc/src.tsbuildinfo",
 		"useDefineForClassFields": true,
 		"useUnknownInCatchVariables": false

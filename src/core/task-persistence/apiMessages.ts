@@ -7,6 +7,7 @@ import { safeWriteJson } from "../../utils/safeWriteJson"
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { getTaskDirectoryPath } from "../../utils/storage"
 import { ensureMessageIdentifiers, mergeApiMessageSnapshots } from "./mergeMessageSnapshots"
+import { migrateLegacyCompletionToolUse } from "./migrateLegacyCompletionToolUse"
 import { getErrorCode, readFileWithMissingRetry } from "./readFileWithMissingRetry"
 
 export type ApiMessage = Anthropic.MessageParam & {
@@ -103,7 +104,7 @@ export async function readApiMessages({
 
 	const currentMessages = await readApiMessagesFile(taskId, filePath)
 	if (currentMessages !== undefined) {
-		return currentMessages
+		return migrateLegacyCompletionToolUse(currentMessages)
 	}
 
 	const oldPath = path.join(taskDir, "claude_messages.json")
@@ -112,13 +113,15 @@ export async function readApiMessages({
 		return []
 	}
 
+	const migratedLegacyMessages = migrateLegacyCompletionToolUse(legacyMessages)
+
 	// Persist the successfully parsed legacy history before deleting its source.
 	// The next ordinary task-history save may not happen until after user input,
 	// so returning the in-memory data alone would leave a data-loss window.
 	console.warn(
 		`[readApiMessages] Migrating legacy API conversation history for task ${taskId} from claude_messages.json to api_conversation_history.json.`,
 	)
-	await safeWriteJson(filePath, legacyMessages, { merge: mergeApiMessageSnapshots })
+	await safeWriteJson(filePath, migratedLegacyMessages, { merge: mergeApiMessageSnapshots })
 
 	try {
 		await fs.unlink(oldPath)
@@ -129,7 +132,7 @@ export async function readApiMessages({
 			error,
 		)
 	}
-	return legacyMessages
+	return migratedLegacyMessages
 }
 
 export async function saveApiMessages({
