@@ -2,7 +2,6 @@ import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
 import { MAX_FOLLOW_UP_SUGGESTIONS } from "../prompts/tools/native-tools/ask_followup_question"
 import type { ToolUse } from "../../shared/tools"
-import { getSuggestionMode } from "@roo-code/types"
 
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 
@@ -69,7 +68,7 @@ export class AskFollowupQuestionTool extends BaseTool<"ask_followup_question"> {
 				question,
 				suggest: follow_up
 					.slice(0, MAX_FOLLOW_UP_SUGGESTIONS)
-					.map((s) => ({ answer: s.text, mode: getSuggestionMode(s.mode) })),
+					.map((s) => ({ answer: s.text })),
 			}
 
 			task.consecutiveMistakeCount = 0
