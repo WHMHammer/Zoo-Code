@@ -110,6 +110,7 @@ export const generateSystemPrompt = async (provider: ClineProvider, message: Web
 				.getConfiguration(Package.name)
 				.get<boolean>("newTaskRequireTodos", false),
 			isStealthModel: modelInfo?.isStealthModel,
+			supportsImages: modelInfo?.supportsImages,
 		},
 		undefined, // todoList
 		undefined, // modelId
