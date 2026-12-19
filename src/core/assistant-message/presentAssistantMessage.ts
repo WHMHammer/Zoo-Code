@@ -528,7 +528,7 @@ async function presentAssistantMessageBlock(cline: Task, policySnapshot: Request
 						return `[${block.name} for '${block.params.query}']`
 					case "ask_followup_question":
 						return `[${block.name} for '${block.params.question}']`
-					case "attempt_completion":
+					case "mark_completion":
 						return `[${block.name}]`
 					case "switch_mode":
 						return `[${block.name} to '${block.params.mode_slug}'${block.params.reason ? ` because: ${block.params.reason}` : ""}]`
@@ -1054,7 +1054,7 @@ async function presentAssistantMessageBlock(cline: Task, policySnapshot: Request
 						toolCallId,
 					})
 					break
-				case "attempt_completion": {
+				case "mark_completion": {
 					const completionCallbacks: AttemptCompletionCallbacks = {
 						askApproval,
 						handleError,
@@ -1065,7 +1065,7 @@ async function presentAssistantMessageBlock(cline: Task, policySnapshot: Request
 					}
 					await attemptCompletionTool.handle(
 						cline,
-						block as ToolUse<"attempt_completion">,
+						block as ToolUse<"mark_completion">,
 						completionCallbacks,
 					)
 					break

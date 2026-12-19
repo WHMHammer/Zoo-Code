@@ -26,7 +26,7 @@ type EffectiveMcpHub = {
  * `attempt_completion` is the only tool with no coherent prompt state when absent
  * (the task loop can only exit through it), so it is the sole protocol entry.
  */
-export const PROTOCOL_TOOLS: readonly string[] = ["attempt_completion"]
+export const PROTOCOL_TOOLS: readonly string[] = ["mark_completion"]
 
 /**
  * Extract the first edit restriction declared by a mode's groups, if any.

@@ -292,7 +292,7 @@ export class TelemetryService {
 		taskId: string,
 		toolsUsed?: ToolUsage,
 		messageCount?: { user: number; assistant: number },
-		completionReason: "attempt_completion" | "idle" | "shutdown" = "attempt_completion",
+		completionReason: "mark_completion" | "idle" | "shutdown" = "mark_completion",
 	): void {
 		this.captureEvent(TelemetryEventName.TASK_COMPLETED, {
 			taskId,

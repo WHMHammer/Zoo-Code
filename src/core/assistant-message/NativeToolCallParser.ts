@@ -534,10 +534,8 @@ export class NativeToolCallParser {
 				}
 				break
 
-			case "attempt_completion":
-				if (partialArgs.result) {
-					nativeArgs = { result: partialArgs.result }
-				}
+			case "mark_completion":
+				nativeArgs = {}
 				break
 
 			case "execute_command":
@@ -869,10 +867,8 @@ export class NativeToolCallParser {
 					}
 					break
 
-				case "attempt_completion":
-					if (args.result) {
-						nativeArgs = { result: args.result } as NativeArgsFor<TName>
-					}
+				case "mark_completion":
+					nativeArgs = {} as NativeArgsFor<TName>
 					break
 
 				case "execute_command":

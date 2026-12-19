@@ -6546,7 +6546,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	 * since the last installment, so idle/shutdown checks don't emit empty events
 	 * for tasks that were already fully reported (e.g. right after attempt_completion).
 	 */
-	public flushTelemetryInstallment(reason: "attempt_completion" | "idle" | "shutdown"): void {
+	public flushTelemetryInstallment(reason: "mark_completion" | "idle" | "shutdown"): void {
 		const toolUsageDelta: ToolUsage = {}
 
 		for (const [toolName, usage] of Object.entries(this.toolUsage) as [ToolName, ToolUsage[ToolName]][]) {
