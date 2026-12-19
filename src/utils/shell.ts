@@ -1,6 +1,7 @@
 import { existsSync } from "fs"
 import { userInfo } from "os"
 import * as path from "path"
+// import { execSync } from "child_process"
 
 import { BaseTerminal } from "../integrations/terminal/BaseTerminal"
 import { Terminal } from "../integrations/terminal/Terminal"
@@ -282,7 +283,11 @@ function getSafeFallbackShell(): string {
 // -----------------------------------------------------
 
 export function getShell(): string {
-	let shell: string | null = null
+	// let shell: string | null = resolveWindowsPwshPath()
+	let shell: string | null = resolveWindowsGitBashPath()
+	if (shell) {
+		return shell
+	}
 
 	// 1. Explicit execa shell path — when set, execa uses this exact executable
 	//    regardless of VS Code profile settings.
@@ -315,4 +320,66 @@ export function getShell(): string {
 	}
 
 	return shell
+}
+
+// export class PwshNotFoundError extends Error {
+// 	constructor() {
+// 		super("pwsh not found")
+// 		this.name = "PwshNotFoundError"
+// 	}
+// }
+
+// let cachedWindowsPwshPath: string | null | undefined
+
+// export function resolveWindowsPwshPath(platform: NodeJS.Platform = process.platform): string | null {
+// 	if (platform !== "win32") {
+// 		return null
+// 	}
+
+// 	if (cachedWindowsPwshPath !== undefined) {
+// 		return cachedWindowsPwshPath
+// 	}
+
+// 	try {
+// 		const output = execSync("where pwsh", {
+// 			encoding: "utf8",
+// 			cwd: "/",
+// 			stdio: ["ignore", "pipe", "ignore"],
+// 		})
+// 		const firstPath = output
+// 			.split(/\r?\n/)
+// 			.map((line) => line.trim())
+// 			.find((line) => line.length > 0)
+
+// 		cachedWindowsPwshPath = firstPath ?? null
+// 	} catch {
+// 		cachedWindowsPwshPath = null
+// 	}
+
+// 	return cachedWindowsPwshPath
+// }
+
+export class GitBashNotFoundError extends Error {
+	constructor() {
+		super("Git Bash not found")
+		this.name = "GitBashNotFoundError"
+	}
+}
+
+const WINDOWS_GIT_BASH_PATH = "C:\\Program Files\\Git\\bin\\bash.exe"
+
+let cachedWindowsGitBashPath: string | null | undefined
+
+export function resolveWindowsGitBashPath(platform: NodeJS.Platform = process.platform): string | null {
+	if (platform !== "win32") {
+		return null
+	}
+
+	if (cachedWindowsGitBashPath !== undefined) {
+		return cachedWindowsGitBashPath
+	}
+
+	cachedWindowsGitBashPath = existsSync(WINDOWS_GIT_BASH_PATH) ? WINDOWS_GIT_BASH_PATH : null
+
+	return cachedWindowsGitBashPath
 }
