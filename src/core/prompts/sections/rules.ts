@@ -85,7 +85,7 @@ export function getRulesSection(
 	const hasAskFollowupQuestion = policy.tools.has("ask_followup_question")
 	const hasListFiles = policy.tools.has("list_files")
 	const hasReadFile = policy.tools.has("read_file")
-	const hasAttemptCompletion = policy.tools.has("attempt_completion")
+	const hasAttemptCompletion = policy.tools.has("mark_completion")
 	const hasEditTool = ["apply_diff", "write_to_file", "edit", "search_replace", "edit_file", "apply_patch"].some(
 		(tool) => policy.tools.has(tool),
 	)
@@ -128,7 +128,7 @@ export function getRulesSection(
 
 	rules.push(
 		hasAttemptCompletion
-			? "Do not ask for more information than necessary. Use the tools provided to accomplish the user's request efficiently and effectively. When you've completed your task, you must use the attempt_completion tool to present the result to the user. The user may provide feedback, which you can use to make improvements and try again."
+			? "Do not ask for more information than necessary. Use the tools provided to accomplish the user's request efficiently and effectively. When you've completed your task, you must call the mark_completion tool after presenting the result to the user in the last message. The user may provide feedback, which you can use to make improvements and try again."
 			: "Do not ask for more information than necessary. Use the tools provided to accomplish the user's request efficiently and effectively. When you've completed your task, present the result to the user. The user may provide feedback, which you can use to make improvements and try again.",
 	)
 
@@ -166,7 +166,7 @@ export function getRulesSection(
 	rules.push(
 		"Your goal is to try to accomplish the user's task, NOT engage in a back and forth conversation.",
 		hasAttemptCompletion
-			? "NEVER end attempt_completion result with a question or request to engage in further conversation! Formulate the end of your result in a way that is final and does not require further input from the user."
+			? "NEVER end the message that calls mark_completion with a question or request to engage in further conversation! Formulate the end of your last message in a way that is final and does not require further input from the user."
 			: "NEVER end your result with a question or request to engage in further conversation! Formulate the end of your result in a way that is final and does not require further input from the user.",
 	)
 

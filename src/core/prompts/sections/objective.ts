@@ -13,8 +13,8 @@ export function getObjectiveSection(policy: EffectiveToolPolicy): string {
 	const askStep = policy.tools.has("ask_followup_question")
 		? "ask the user to provide the missing parameters using the ask_followup_question tool"
 		: "state your assumptions and proceed with the best available value"
-	const completionStep = policy.tools.has("attempt_completion")
-		? "you must use the attempt_completion tool to present the result of the task to the user"
+	const completionStep = policy.tools.has("mark_completion")
+		? "you must call the mark_completion tool after presenting the result of the task to the user in the last message"
 		: "present the result of the task to the user"
 
 	return `====
