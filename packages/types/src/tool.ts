@@ -22,7 +22,7 @@ export type ToolGroup = z.infer<typeof toolGroupsSchema>
  */
 
 export const toolNames = [
-	"execute_command",
+	"no_other_tool_works_so_execute_command",
 	"read_file",
 	"read_command_output",
 	"write_to_file",

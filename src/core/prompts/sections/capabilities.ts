@@ -18,7 +18,7 @@ export function getCapabilitiesSection(policy: EffectiveToolPolicy): string {
 	const hasEditTool = tools.has("write_to_file") || tools.has("apply_diff") || tools.has("edit")
 
 	const clauses: string[] = []
-	if (tools.has("execute_command")) {
+	if (tools.has("no_other_tool_works_so_execute_command")) {
 		clauses.push("execute CLI commands on the user's computer")
 	}
 	if (tools.has("list_files")) {
@@ -65,8 +65,8 @@ export function getCapabilitiesSection(policy: EffectiveToolPolicy): string {
 		body += `- If you need to further explore directories such as outside the current workspace directory, you can use the list_files tool. If you pass 'true' for the recursive parameter, it will list files recursively. Otherwise, it will list files at the top level, which is better suited for generic directories where you don't necessarily need the nested structure, like the Desktop.\n`
 	}
 
-	if (tools.has("execute_command")) {
-		body += `- You can use the execute_command tool to run commands on the user's computer whenever you feel it can help accomplish the user's task. When you need to execute a CLI command, you must provide a clear explanation of what the command does. Prefer to create executable scripts over executing complex CLI commands, since they are more flexible and easier to run. Interactive and long-running commands are allowed, since the commands are run in the user's VSCode terminal. The user may keep commands running in the background and you will be kept updated on their status along the way. Each command you execute is run in a new terminal instance.\n`
+	if (tools.has("no_other_tool_works_so_execute_command")) {
+		body += `- You can use the no_other_tool_works_so_execute_command tool to run commands on the user's computer whenever you feel it can help accomplish the user's task. When you need to execute a CLI command, you must provide a clear explanation of what the command does. Prefer to create executable scripts over executing complex CLI commands, since they are more flexible and easier to run. Interactive and long-running commands are allowed, since the commands are run in the user's VSCode terminal. The user may keep commands running in the background and you will be kept updated on their status along the way. Each command you execute is run in a new terminal instance.\n`
 	}
 
 	// MCP bullet — only when MCP is effectively available (group + enabled tools/resources).

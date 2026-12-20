@@ -41,7 +41,7 @@ function getOsInfo(): string {
 export function getSystemInfoSection(cwd: string, policy: EffectiveToolPolicy): string {
 	const osInfo = getOsInfo()
 
-	const executeCommandAvailable = policy.tools.has("execute_command")
+	const executeCommandAvailable = policy.tools.has("no_other_tool_works_so_execute_command")
 
 	const executeCommandSentence = executeCommandAvailable
 		? " New terminals will be created in the current workspace directory, however if you change directories in a terminal it will then have a different working directory; changing directories in a terminal does not modify the workspace directory, because you do not have access to change the workspace directory."

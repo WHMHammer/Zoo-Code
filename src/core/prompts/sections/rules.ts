@@ -81,7 +81,7 @@ export function getRulesSection(
 ): string {
 	const chainOp = getCommandChainOperator()
 
-	const hasExecuteCommand = policy.tools.has("execute_command")
+	const hasExecuteCommand = policy.tools.has("no_other_tool_works_so_execute_command")
 	const hasAskFollowupQuestion = policy.tools.has("ask_followup_question")
 	const hasListFiles = policy.tools.has("list_files")
 	const hasReadFile = policy.tools.has("read_file")
@@ -96,7 +96,7 @@ export function getRulesSection(
 
 	rules.push(
 		hasExecuteCommand
-			? `All file paths must be relative to this directory. However, commands may change directories in terminals, so respect working directory specified by the response to execute_command.`
+			? `All file paths must be relative to this directory. However, commands may change directories in terminals, so respect working directory specified by the response to no_other_tool_works_so_execute_command.`
 			: "All file paths must be relative to this directory.",
 	)
 
@@ -108,7 +108,7 @@ export function getRulesSection(
 
 	if (hasExecuteCommand) {
 		rules.push(
-			`Before using the execute_command tool, you must first think about the SYSTEM INFORMATION context provided to understand the user's environment and tailor your commands to ensure they are compatible with their system. You must also consider if the command you need to run should be executed in a specific directory outside of the current working directory '${cwd.toPosix()}', and if so prepend with \`cd\`'ing into that directory ${chainOp} then executing the command (as one command since you are stuck operating from '${cwd.toPosix()}'). For example, if you needed to run \`npm install\` in a project outside of '${cwd.toPosix()}', you would need to prepend with a \`cd\` i.e. pseudocode for this would be \`cd (path to project) ${chainOp} (command, in this case npm install)\`.`,
+			`Before using the no_other_tool_works_so_execute_command tool, you must first think about the SYSTEM INFORMATION context provided to understand the user's environment and tailor your commands to ensure they are compatible with their system. You must also consider if the command you need to run should be executed in a specific directory outside of the current working directory '${cwd.toPosix()}', and if so prepend with \`cd\`'ing into that directory ${chainOp} then executing the command (as one command since you are stuck operating from '${cwd.toPosix()}'). For example, if you needed to run \`npm install\` in a project outside of '${cwd.toPosix()}', you would need to prepend with a \`cd\` i.e. pseudocode for this would be \`cd (path to project) ${chainOp} (command, in this case npm install)\`.`,
 		)
 	}
 

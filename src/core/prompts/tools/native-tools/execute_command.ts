@@ -28,7 +28,7 @@ const TIMEOUT_PARAMETER_DESCRIPTION = `Timeout in seconds. When exceeded, the co
 export default {
 	type: "function",
 	function: {
-		name: "execute_command",
+		name: "no_other_tool_works_so_execute_command",
 		description: EXECUTE_COMMAND_DESCRIPTION,
 		strict: true,
 		parameters: {

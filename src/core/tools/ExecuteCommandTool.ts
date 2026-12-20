@@ -107,8 +107,8 @@ function postCommandExecutionStatus(provider: ClineProvider | undefined, status:
 	void provider?.postMessageToWebview({ type: "commandExecutionStatus", text: JSON.stringify(status) })
 }
 
-export class ExecuteCommandTool extends BaseTool<"execute_command"> {
-	readonly name = "execute_command" as const
+export class ExecuteCommandTool extends BaseTool<"no_other_tool_works_so_execute_command"> {
+	readonly name = "no_other_tool_works_so_execute_command" as const
 
 	async execute(params: ExecuteCommandParams, task: Task, callbacks: ToolCallbacks): Promise<void> {
 		const { command, cwd: customCwd, timeout: timeoutSeconds } = params
@@ -117,8 +117,8 @@ export class ExecuteCommandTool extends BaseTool<"execute_command"> {
 		try {
 			if (!command) {
 				task.consecutiveMistakeCount++
-				task.recordToolError("execute_command")
-				pushToolResult(await task.sayAndCreateMissingParamError("execute_command", "command"))
+				task.recordToolError("no_other_tool_works_so_execute_command")
+				pushToolResult(await task.sayAndCreateMissingParamError("no_other_tool_works_so_execute_command", "command"))
 				return
 			}
 
@@ -413,7 +413,7 @@ export class ExecuteCommandTool extends BaseTool<"execute_command"> {
 		}
 	}
 
-	override async handlePartial(task: Task, block: ToolUse<"execute_command">): Promise<void> {
+	override async handlePartial(task: Task, block: ToolUse<"no_other_tool_works_so_execute_command">): Promise<void> {
 		const command = block.params.command
 		await task.ask("command", command ?? "", block.partial).catch(() => {})
 	}

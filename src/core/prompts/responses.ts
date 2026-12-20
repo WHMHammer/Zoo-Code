@@ -31,7 +31,7 @@ export const formatResponse = {
 			rule_id: detail.ruleId,
 			note: "The command chain was rejected in its entirety; none of the chained commands were executed.",
 			suggestion:
-				"Re-run the remaining commands as separate execute_command calls using approved commands only, or choose an approved alternative.",
+				"Re-run the remaining commands as separate no_other_tool_works_so_execute_command calls using approved commands only, or choose an approved alternative.",
 		}),
 
 	toolDeniedWithFeedback: (feedback?: string) =>

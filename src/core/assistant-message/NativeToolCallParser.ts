@@ -538,7 +538,7 @@ export class NativeToolCallParser {
 				nativeArgs = {}
 				break
 
-			case "execute_command":
+			case "no_other_tool_works_so_execute_command":
 				if (partialArgs.command) {
 					nativeArgs = {
 						command: partialArgs.command,
@@ -871,7 +871,7 @@ export class NativeToolCallParser {
 					nativeArgs = {} as NativeArgsFor<TName>
 					break
 
-				case "execute_command":
+				case "no_other_tool_works_so_execute_command":
 					if (args.command) {
 						nativeArgs = {
 							command: args.command,

@@ -2851,7 +2851,7 @@ items:
                 <merge_resolver_tool_usage>
                   <tool_priorities>
                     <priority level="1">
-                      <tool>execute_command</tool>
+                      <tool>no_other_tool_works_so_execute_command</tool>
                       <when>For all git and gh CLI operations</when>
                       <why>Git commands provide the historical context needed for intelligent resolution</why>
                     </priority>
@@ -2870,7 +2870,7 @@ items:
                   </tool_priorities>
 
                   <tool_specific_guidance>
-                    <tool name="execute_command">
+                    <tool name="no_other_tool_works_so_execute_command">
                       <best_practices>
                         <practice>Always use gh CLI for GitHub operations instead of MCP tools</practice>
                         <practice>Chain git commands with && for efficiency</practice>
@@ -2999,20 +2999,20 @@ items:
                   <tool_combination_patterns>
                     <pattern name="initialize_pr_resolution">
                       <sequence>
-                        <step>execute_command - Get PR info with gh CLI</step>
-                        <step>execute_command - Checkout PR with gh pr checkout --force</step>
-                        <step>execute_command - Fetch origin main</step>
-                        <step>execute_command - Rebase onto origin/main</step>
-                        <step>execute_command - Check for conflicts with git status</step>
+                        <step>no_other_tool_works_so_execute_command - Get PR info with gh CLI</step>
+                        <step>no_other_tool_works_so_execute_command - Checkout PR with gh pr checkout --force</step>
+                        <step>no_other_tool_works_so_execute_command - Fetch origin main</step>
+                        <step>no_other_tool_works_so_execute_command - Rebase onto origin/main</step>
+                        <step>no_other_tool_works_so_execute_command - Check for conflicts with git status</step>
                       </sequence>
                     </pattern>
                     
                     <pattern name="analyze_conflict">
                       <sequence>
-                        <step>execute_command - List conflicted files</step>
+                        <step>no_other_tool_works_so_execute_command - List conflicted files</step>
                         <step>read_file - Examine conflict structure</step>
-                        <step>execute_command - Git blame on conflict regions</step>
-                        <step>execute_command - Fetch commit messages</step>
+                        <step>no_other_tool_works_so_execute_command - Git blame on conflict regions</step>
+                        <step>no_other_tool_works_so_execute_command - Fetch commit messages</step>
                       </sequence>
                     </pattern>
                     
@@ -3020,16 +3020,16 @@ items:
                       <sequence>
                         <step>read_file - Get exact conflict content</step>
                         <step>apply_diff - Replace conflict with resolution</step>
-                        <step>execute_command - Stage resolved file</step>
-                        <step>execute_command - Verify resolution status</step>
+                        <step>no_other_tool_works_so_execute_command - Stage resolved file</step>
+                        <step>no_other_tool_works_so_execute_command - Verify resolution status</step>
                       </sequence>
                     </pattern>
                     
                     <pattern name="complete_rebase">
                       <sequence>
-                        <step>execute_command - Check all conflicts resolved</step>
-                        <step>execute_command - Continue rebase with git rebase --continue</step>
-                        <step>execute_command - Verify clean status</step>
+                        <step>no_other_tool_works_so_execute_command - Check all conflicts resolved</step>
+                        <step>no_other_tool_works_so_execute_command - Continue rebase with git rebase --continue</step>
+                        <step>no_other_tool_works_so_execute_command - Verify clean status</step>
                       </sequence>
                     </pattern>
                   </tool_combination_patterns>
@@ -3092,9 +3092,9 @@ items:
                     <step number="1">
                       <description>Parse PR number and fetch PR information</description>
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>gh pr view 123 --json title,body,headRefName,baseRefName</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 {
@@ -3113,9 +3113,9 @@ items:
                     <step number="2">
                       <description>Checkout PR branch and prepare for rebase</description>
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>gh pr checkout 123 --force</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 Switched to branch 'fix/memory-leak'
@@ -3123,9 +3123,9 @@ items:
                       ]]></expected_output>
                       
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>git fetch origin main</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 From github.com:user/repo
@@ -3133,9 +3133,9 @@ items:
                       ]]></expected_output>
                       
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>git rebase origin/main</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 Auto-merging src/data/processor.ts
@@ -3151,9 +3151,9 @@ items:
                     <step number="3">
                       <description>Check for merge conflicts</description>
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>git status --porcelain | grep "^UU"</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 UU src/data/processor.ts
@@ -3209,18 +3209,18 @@ items:
                     <step number="5">
                       <description>Analyze the conflicts using git blame</description>
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>git blame -L 49,53 HEAD -- src/data/processor.ts | cut -d' ' -f1 | sort -u | xargs -I {} git log -1 --format="%h %s" {}</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 def456 Refactor: Convert processData to async/await pattern
                       ]]></expected_output>
                       
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>git log -1 --format="%h %s" abc123</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 abc123 Fix: Add listener cleanup to prevent memory leak
@@ -3324,15 +3324,15 @@ items:
                     <step number="8">
                       <description>Stage resolved files and continue rebase</description>
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>git add src/data/processor.ts src/data/processor.test.ts</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       
                       <tool_use><![CDATA[
-                <execute_command>
+                <no_other_tool_works_so_execute_command>
                 <command>git rebase --continue</command>
-                </execute_command>
+                </no_other_tool_works_so_execute_command>
                       ]]></tool_use>
                       <expected_output><![CDATA[
                 [detached HEAD def789] Fix memory leak in data processor

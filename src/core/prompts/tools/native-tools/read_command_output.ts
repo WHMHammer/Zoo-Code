@@ -9,8 +9,8 @@ import type OpenAI from "openai"
  * LLM can then use this tool to read the full content or search within it.
  */
 
-const READ_COMMAND_OUTPUT_DESCRIPTION = `Retrieve the full output from a command that was truncated in execute_command. Use this tool when:
-1. The execute_command result shows "[OUTPUT TRUNCATED - Full output saved to artifact: cmd-XXXX.txt]"
+const READ_COMMAND_OUTPUT_DESCRIPTION = `Retrieve the full output from a command that was truncated in no_other_tool_works_so_execute_command. Use this tool when:
+1. The no_other_tool_works_so_execute_command result shows "[OUTPUT TRUNCATED - Full output saved to artifact: cmd-XXXX.txt]"
 2. You need to see more of the command output beyond the preview
 3. You want to search for specific content in large command output
 

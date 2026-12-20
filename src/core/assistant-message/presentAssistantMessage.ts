@@ -491,7 +491,7 @@ async function presentAssistantMessageBlock(cline: Task, policySnapshot: Request
 
 			const toolDescription = (): string => {
 				switch (block.name) {
-					case "execute_command":
+					case "no_other_tool_works_so_execute_command":
 						return `[${block.name} for '${block.params.command}']`
 					case "read_file":
 						// Prefer native typed args when available; fall back to legacy params
@@ -989,8 +989,8 @@ async function presentAssistantMessageBlock(cline: Task, policySnapshot: Request
 						toolCallId,
 					})
 					break
-				case "execute_command":
-					await executeCommandTool.handle(cline, block as ToolUse<"execute_command">, {
+				case "no_other_tool_works_so_execute_command":
+					await executeCommandTool.handle(cline, block as ToolUse<"no_other_tool_works_so_execute_command">, {
 						askApproval,
 						handleError,
 						pushToolResult,
