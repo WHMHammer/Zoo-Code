@@ -5504,6 +5504,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 						.getConfiguration(Package.name)
 						.get<boolean>("newTaskRequireTodos", false),
 					isStealthModel: modelInfo?.isStealthModel,
+					supportsImages: modelInfo?.supportsImages,
 				},
 				undefined, // todoList
 				this.api.getModel().id,
